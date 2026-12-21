@@ -79,8 +79,7 @@
   }
 
   /* ---------- Timeline "current" progress ---------- */
-  var timeline = $('.timeline');
-  if (timeline) {
+  $$('.timeline').forEach(function (timeline) {
     var items = $$('.tl-item', timeline);
     var ticking = false;
     var updateTimeline = function () {
@@ -99,6 +98,6 @@
     window.addEventListener('scroll', reqTimeline, { passive: true });
     window.addEventListener('resize', reqTimeline);
     updateTimeline();
-  }
+  });
 
 })();

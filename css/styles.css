@@ -340,6 +340,21 @@ strong { color: var(--ink); font-weight: 600; }
 .tl-tag { display: inline-block; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); margin-bottom: 6px; }
 .tl-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
 .tl-card p { font-size: .97rem; color: var(--slate); }
+/* Journey: two tracks (Academic / Extra-curricular) */
+.journey-tracks { display: grid; gap: 56px; }
+.track-head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.track-num {
+  flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--navy); color: var(--cyan); font-weight: 600; font-size: .95rem;
+}
+.track-head h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
+.track-head p { font-size: .72rem; color: var(--slate); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+@media (min-width: 1080px) {
+  .journey-tracks { grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; }
+  .journey-tracks .tl-item { grid-template-columns: 76px 52px 1fr; }
+  .journey-tracks .timeline::before, .journey-tracks .timeline::after { left: 101px; }
+  .journey-tracks .tl-card { padding: 18px 20px; }
+}
 @media (max-width: 640px) {
   .timeline::before, .timeline::after { left: 6px; }
   .tl-item { grid-template-columns: 28px 1fr; grid-template-rows: auto auto; padding-bottom: 28px; }
@@ -486,6 +501,36 @@ strong { color: var(--ink); font-weight: 600; }
 .text-link span { transition: transform .25s var(--ease); }
 .text-link:hover span { transform: translateX(4px); }
 @media (max-width: 900px) { .research-grid { grid-template-columns: 1fr; } }
+/* Research: perovskite focus */
+.perov {
+  margin-top: 24px; display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: center;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(28px, 4vw, 44px);
+  background: linear-gradient(135deg, var(--white) 0%, var(--off) 60%, rgba(34, 211, 238, .08) 100%);
+}
+.perov h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); letter-spacing: -0.03em; font-weight: 500; margin-bottom: 22px; }
+.perov-points { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+.perov-points h4 { font-family: var(--f-head); font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.perov-points h4 .mono { color: var(--blue); font-size: .75rem; margin-right: 6px; }
+.perov-points p { font-size: .94rem; color: var(--slate); line-height: 1.6; }
+.perov-figure { margin: 0; }
+.perov-figure svg { width: 100%; height: auto; display: block; max-width: 380px; margin: 0 auto; }
+.perov-figure figcaption { font-size: .72rem; color: var(--slate); text-align: center; margin-top: 10px; line-height: 1.5; }
+.perov .ly { stroke: rgba(11, 18, 32, .18); stroke-width: 1; }
+.perov .glass { fill: #E0F2FE; } .perov .tco { fill: #BAE6FD; } .perov .etl { fill: #93C5FD; }
+.perov .pvk { fill: #1E3A8A; }
+.perov .htl { fill: #C7D2FE; } .perov .metal { fill: #94A3B8; }
+.perov .sun path { stroke: #F59E0B; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.perov .ticks path { stroke: var(--slate-l); stroke-width: 1; }
+.perov .lbl { font-family: var(--f-body); font-size: 12px; fill: var(--ink); font-weight: 500; }
+.perov .lbl-hi { fill: var(--blue); font-weight: 600; font-size: 13px; }
+.perov .lbl-s { font-family: var(--f-body); font-size: 10.5px; fill: var(--slate); }
+.perov .carriers path { stroke: #F8FAFC; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.perov .carriers .e, .perov .e-t { fill: var(--cyan); }
+.perov .carriers .h, .perov .h-t { fill: #FBBF24; }
+.perov .carriers circle { stroke: none; }
+@media (max-width: 900px) { .perov { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .perov-points { grid-template-columns: 1fr; } }
+
 @media (max-width: 600px) {
   .pipeline { grid-template-columns: 1fr; gap: 18px; padding-left: 30px; }
   .pipeline::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--slate-l) 0 4px, transparent 4px 9px); }
