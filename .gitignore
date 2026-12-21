@@ -1,0 +1,6 @@
+# local-only files (not part of the public website)
+.claude/
+google-sites/
+tools/
+assets/favicon.svg
+.DS_Store

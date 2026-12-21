@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://azizulhakimrayyan.github.io/sitemap.xml
